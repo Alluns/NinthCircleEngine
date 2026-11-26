@@ -4,7 +4,7 @@
 #include "Camera.h"
 #include "InputManager.h"
 #include "Mesh.h"
-#include "PlayerController.h"
+#include "Controller.h"
 
 
 bool NinthCircleEngineContext::InitializeGLFW()
@@ -45,18 +45,16 @@ bool NinthCircleEngineContext::InitializeEngine()
     
     // TODO: Remove this when scene loading has been implemented
     Camera* camera = new Camera();
+    camera->SetParent(GetRoot());
     
-    SetRoot(camera);
-    
-    PlayerController* pc = new PlayerController();
-    pc->SetParent(camera);
+    new Controller(camera, camera);
     
     AssetManager* asset_manager = AssetManager::GetInstance();
     
     asset_manager->LoadShader(m_root_path + "/assets/shaders/simpleShader.vert.glsl", m_root_path + "/assets/shaders/simpleShader.frag.glsl");
     
     Mesh* mesh = new Mesh({}, asset_manager->LoadStaticMeshes(m_root_path + "/assets/static_meshes/soule.obj"), AssetManager::GetInstance()->GetAllShaders().at(m_root_path + "/assets/shaders/simpleShader.vert.glsl" + m_root_path + "/assets/shaders/simpleShader.frag.glsl"));
-    mesh->SetParent(camera);
+    mesh->SetParent(GetRoot());
     
     for (auto& static_mesh : mesh->m_static_meshes)
     {
@@ -120,7 +118,6 @@ void NinthCircleEngineContext::Render()
     glClearColor(0.1f, 0.17f, 0.34f, 1.0f);
 
     
-    // TODO: Make object render use depth first to begin with the deepest child and then work backwards
     if (Object* root = GetRoot())
     {
         if (Camera* camera = root->GetFirstOfType<Camera>())
@@ -151,11 +148,4 @@ void NinthCircleEngineContext::Start()
 void NinthCircleEngineContext::Exit()
 {
     m_is_running = false;
-}
-
-bool NinthCircleEngineContext::LoadScene(std::string path)
-{
-    // TODO: This will import a custom file format to populate the scene
-    
-    return true;
 }

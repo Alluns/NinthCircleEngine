@@ -250,7 +250,7 @@
     </ClCompile>
     <ClCompile Include="NinthCircleEngineContext.cpp" />
     <ClCompile Include="Object.cpp" />
-    <ClCompile Include="PlayerController.cpp" />
+    <ClCompile Include="Controller.cpp" />
     <ClCompile Include="StaticMesh.cpp">
       <RuntimeLibrary>MultiThreadedDebugDll</RuntimeLibrary>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -347,7 +347,7 @@
     <ClInclude Include="NinthCircleEngineContext.h" />
     <ClInclude Include="OBJ-Loader\OBJ_Loader.h" />
     <ClInclude Include="Object.h" />
-    <ClInclude Include="PlayerController.h" />
+    <ClInclude Include="Controller.h" />
     <ClInclude Include="StaticMesh.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="StaticMeshLoader.h" />
