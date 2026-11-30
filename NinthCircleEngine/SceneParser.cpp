@@ -1,8 +1,11 @@
 #include "SceneParser.h"
 
 #include <iostream>
+#include <map>
 
 #include "Camera.h"
+#include "Controller.h"
+#include "Mesh.h"
 #include "NinthCircleEngineContext.h"
 
 void SceneParser::SaveObjects(Object* object, std::string current_path)
@@ -50,13 +53,73 @@ void SceneParser::SaveObjects(Object* object, std::string current_path)
         SaveObjects(child, path);
 }
 
+void SceneParser::LoadObject(std::map<std::string, Object*>& objects_list, std::stringstream& ss)
+{
+    char trash;
+    
+    // Path
+    std::string path;
+    ss >> path;
+    
+    // Object
+    std::string type;
+    ss >> type;
+    
+    Object* object;
+         if (type == "Mesh")            { object = new Mesh; }
+    else if (type == "Camera")          { object = new Camera; }
+    else if (type == "Controller")      { object = new Controller; }
+    else                                { object = new Object; }
+    
+    // Transform
+    glm::vec3 pos;
+    ss >> trash >> pos.x >> pos.y >> pos.z;
+    
+    glm::vec3 rot;
+    ss >> trash >> rot.x >> rot.y >> rot.z;
+    
+    glm::vec3 sca;
+    ss >> trash >> sca.x >> sca.y >> sca.z;
+    
+    object->SetTransform({pos, rot, sca});
+}
+
 void SceneParser::SaveScene()
 {
-    m_file = std::ofstream("my_custom_save_file.txt");
+    m_file = std::fstream("my_custom_save_file.txt");
     
     SaveObjects(NinthCircleEngineContext::Engine()->GetRoot());
     
     m_file.close();
     
     std::cout << "FINISHED SAVING SCENE.\n";
+}
+
+void SceneParser::LoadScene(const std::string& path)
+{
+    std::map<std::string, Object*> objects_list;
+    
+    m_file = std::fstream(path);
+    
+    if (!m_file.is_open())
+    {
+        std::cout << "Failed to open file: " << path << "\n";
+        return;
+    }
+    
+    std::string line;
+    while (std::getline(m_file, line))
+    {
+        std::stringstream ss(line);
+        std::string prefix;
+        ss >> prefix;
+
+        if (prefix == "object:")
+        {
+            LoadObject(objects_list, ss);
+        }
+        
+    }
+    
+    m_file.close();
 }
