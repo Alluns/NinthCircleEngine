@@ -22,6 +22,9 @@ public:
     virtual void Update(float delta_time);
     virtual void Draw();
     
+    std::string GetName() { return m_name; }
+    void SetName(const std::string& value) { m_name = value; }
+    
     glm::vec3 Forward() const { return m_forward; }
     glm::vec3 Right()   const { return m_right; }
     glm::vec3 Up()      const { return m_up; }

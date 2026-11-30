@@ -5,6 +5,7 @@
 #include "InputManager.h"
 #include "Mesh.h"
 #include "Controller.h"
+#include "SceneParser.h"
 
 
 bool NinthCircleEngineContext::InitializeGLFW()
@@ -15,7 +16,7 @@ bool NinthCircleEngineContext::InitializeGLFW()
         return false;
     }
     
-    GLFWwindow* window = glfwCreateWindow(1920, 1080, "Ninth Circle Engine", nullptr, nullptr);
+    GLFWwindow* window = glfwCreateWindow(1080, 720, "Ninth Circle Engine", nullptr, nullptr);
     glfwMakeContextCurrent(window);
     
     return true;
@@ -39,21 +40,26 @@ bool NinthCircleEngineContext::InitializeGLAD()
 
 bool NinthCircleEngineContext::InitializeEngine()
 {
+    m_root->SetName("root");
+    
     // Get the working directory path
     m_root_path =  std::filesystem::current_path().string();
     std::ranges::replace(m_root_path, '\\', '/');
     
     // TODO: Remove this when scene loading has been implemented
     Camera* camera = new Camera();
+    camera->SetName("Player Camera");
     camera->SetParent(GetRoot());
     
-    new Controller(camera, camera);
+    Controller* controller = new Controller(camera, camera);
+    controller->SetName("Controller");
     
     AssetManager* asset_manager = AssetManager::GetInstance();
     
     asset_manager->LoadShader(m_root_path + "/assets/shaders/simpleShader.vert.glsl", m_root_path + "/assets/shaders/simpleShader.frag.glsl");
     
     Mesh* mesh = new Mesh({}, asset_manager->LoadStaticMeshes(m_root_path + "/assets/static_meshes/soule.obj"), AssetManager::GetInstance()->GetAllShaders().at(m_root_path + "/assets/shaders/simpleShader.vert.glsl" + m_root_path + "/assets/shaders/simpleShader.frag.glsl"));
+    mesh->SetName("Soule");
     mesh->SetParent(GetRoot());
     
     for (auto& static_mesh : mesh->m_static_meshes)
@@ -106,6 +112,10 @@ void NinthCircleEngineContext::Logic()
     // TODO: Create a 'Viewport' class to handle this instead
     if (InputManager::GetInstance()->IsKeyJustPressed(GLFW_KEY_F))
         InputManager::GetInstance()->IsFocused(!InputManager::GetInstance()->IsFocused());
+    
+    // Save current scene to a file
+    if (InputManager::GetInstance()->IsKeyJustPressed(GLFW_KEY_U))
+        SceneParser::GetInstance()->SaveScene();
     
     // Update objects
     if (GetRoot())
