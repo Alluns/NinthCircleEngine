@@ -48,7 +48,7 @@ bool NinthCircleEngineContext::InitializeEngine()
     
     // TODO: Remove this when scene loading has been implemented
     Camera* camera = new Camera();
-    camera->SetName("Player Camera");
+    camera->SetName("PlayerCamera");
     camera->SetParent(GetRoot());
     
     Controller* controller = new Controller(camera, camera);
@@ -115,7 +115,11 @@ void NinthCircleEngineContext::Logic()
     
     // Save current scene to a file
     if (InputManager::GetInstance()->IsKeyJustPressed(GLFW_KEY_U))
-        SceneParser::GetInstance()->SaveScene();
+        SceneParser::GetInstance()->SaveScene("C:/Users/allan.backman/Desktop/SAVE_FILE.TXT");
+    
+    // Load the file at the specified path
+    if (InputManager::GetInstance()->IsKeyJustPressed(GLFW_KEY_I))
+        SceneParser::GetInstance()->LoadScene("C:/Users/allan.backman/Desktop/SAVE_FILE.TXT");
     
     // Update objects
     if (GetRoot())

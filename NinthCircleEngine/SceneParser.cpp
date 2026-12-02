@@ -10,9 +10,6 @@
 
 void SceneParser::SaveObjects(Object* object, std::string current_path)
 {
-    // path to current object
-    std::string path = current_path + "/" + object->GetName();
-    
     // object type
     std::stringstream raw_type(typeid(*object).name());
     std::string type;
@@ -46,11 +43,11 @@ void SceneParser::SaveObjects(Object* object, std::string current_path)
     //     add something specific to type_specific
     // }
     
-    m_file << "object: " << path << " | " << type << " | " << transform << " | " << type_specific << '\n';
+    m_output << "object: " << current_path << " | " << object->GetName() << " | " << type << " | " << transform << " | " << type_specific << '\n';
     
     // recursion
     for (Object* const& child : object->GetAllChildren())
-        SaveObjects(child, path);
+        SaveObjects(child, current_path + "/" + object->GetName());
 }
 
 void SceneParser::LoadObject(std::map<std::string, Object*>& objects_list, std::stringstream& ss)
@@ -59,17 +56,10 @@ void SceneParser::LoadObject(std::map<std::string, Object*>& objects_list, std::
     
     // Path
     std::string path;
-    ss >> path;
-    
-    // Object
+    std::string name;
     std::string type;
-    ss >> type;
     
-    Object* object;
-         if (type == "Mesh")            { object = new Mesh; }
-    else if (type == "Camera")          { object = new Camera; }
-    else if (type == "Controller")      { object = new Controller; }
-    else                                { object = new Object; }
+    ss >> path >> trash >> name >> trash >> type >> trash;
     
     // Transform
     glm::vec3 pos;
@@ -79,18 +69,30 @@ void SceneParser::LoadObject(std::map<std::string, Object*>& objects_list, std::
     ss >> trash >> rot.x >> rot.y >> rot.z;
     
     glm::vec3 sca;
-    ss >> trash >> sca.x >> sca.y >> sca.z;
+    ss >> trash >> sca.x >> sca.y >> sca.z >> trash;
     
+    
+    Object* object;
+         if (type == "Mesh")            { object = new Mesh; }
+    else if (type == "Camera")          { object = new Camera; }
+    else if (type == "Controller")      { object = new Controller; }
+    else                                { object = new Object; }
+    
+    object->SetName(name);
     object->SetTransform({pos, rot, sca});
+    
+    // Parenting stuff
+    objects_list.insert({path + "/" + name, object});
+    if (objects_list.contains(path)) { object->SetParent(objects_list[path]); }
 }
 
-void SceneParser::SaveScene()
+void SceneParser::SaveScene(const std::string& path)
 {
-    m_file = std::fstream("my_custom_save_file.txt");
+    m_output.open(path);
     
     SaveObjects(NinthCircleEngineContext::Engine()->GetRoot());
     
-    m_file.close();
+    m_output.close();
     
     std::cout << "FINISHED SAVING SCENE.\n";
 }
@@ -99,16 +101,16 @@ void SceneParser::LoadScene(const std::string& path)
 {
     std::map<std::string, Object*> objects_list;
     
-    m_file = std::fstream(path);
+    m_input.open(path);
     
-    if (!m_file.is_open())
+    if (!m_input.is_open())
     {
         std::cout << "Failed to open file: " << path << "\n";
         return;
     }
     
     std::string line;
-    while (std::getline(m_file, line))
+    while (std::getline(m_input, line))
     {
         std::stringstream ss(line);
         std::string prefix;
@@ -118,8 +120,17 @@ void SceneParser::LoadScene(const std::string& path)
         {
             LoadObject(objects_list, ss);
         }
-        
     }
     
-    m_file.close();
+    std::cout << "Finished loading file: " << path << "\n";
+    
+    Object* old_root = NinthCircleEngineContext::Engine()->GetRoot();
+    
+    NinthCircleEngineContext::Engine()->SetRoot(objects_list[".root"]);
+    
+    delete old_root;
+    
+    std::cout << "Finished replacing scene. \n";
+    
+    m_input.close();
 }
