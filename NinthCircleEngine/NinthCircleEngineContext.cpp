@@ -58,7 +58,7 @@ bool NinthCircleEngineContext::InitializeEngine()
     
     asset_manager->LoadShader(m_root_path + "/assets/shaders/simpleShader.vert.glsl", m_root_path + "/assets/shaders/simpleShader.frag.glsl");
     
-    Mesh* mesh = new Mesh({}, asset_manager->LoadStaticMeshes(m_root_path + "/assets/static_meshes/soule.obj"), AssetManager::GetInstance()->GetAllShaders().at(m_root_path + "/assets/shaders/simpleShader.vert.glsl" + m_root_path + "/assets/shaders/simpleShader.frag.glsl"));
+    Mesh* mesh = new Mesh({}, asset_manager->LoadStaticMeshes(m_root_path + "/assets/static_meshes/soule.obj"), AssetManager::GetInstance()->GetAllShaders().at(m_root_path + "/assets/shaders/simpleShader.vert.glsl" + " " + m_root_path + "/assets/shaders/simpleShader.frag.glsl"));
     mesh->SetName("Soule");
     mesh->SetParent(GetRoot());
     

@@ -14,7 +14,8 @@ class SceneParser
     
 private:
     SceneParser() = default;
-    
+
+    std::string GetTypeSpecificString(Object* const& object);
     void SaveObjects(Object* object, std::string current_path = ".");
     void LoadObject(std::map<std::string, Object*>& objects_list, std::stringstream& ss);
     

@@ -6,7 +6,7 @@
 class Mesh: public Object
 {
 public:
-    std::vector<StaticMesh*> m_static_meshes = {nullptr};
+    std::vector<StaticMesh*> m_static_meshes;
     Shader* m_shader = nullptr;
     
 private:

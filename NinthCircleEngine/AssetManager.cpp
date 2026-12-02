@@ -1,5 +1,7 @@
 #include "AssetManager.h"
 
+#include <ranges>
+
 #include "StaticMeshLoader.h"
 
 AssetManager::~AssetManager()
@@ -10,8 +12,17 @@ AssetManager::~AssetManager()
 
 std::vector<StaticMesh*> AssetManager::LoadStaticMeshes(const std::string& path)
 {
+    bool dupe = false;
+    
+    for (const auto& key : m_static_meshes | std::views::keys)
+        if (key.starts_with(path))
+        {
+            dupe = true;
+            break;
+        }
+    
     // If it already exists
-    if (m_static_meshes.contains(path))
+    if (dupe)
     {
         std::vector<StaticMesh*> static_meshes;
 
@@ -44,10 +55,12 @@ Texture* AssetManager::LoadTexture(const std::string& path)
 
 Shader* AssetManager::LoadShader(const std::string& vertex_path, const std::string& fragment_path)
 {
-    if (m_shaders.contains(vertex_path + fragment_path)) { return m_shaders[vertex_path + fragment_path]; }
+    std::string key = vertex_path + " " + fragment_path;
+    
+    if (m_shaders.contains(key)) { return m_shaders[key]; }
     
     Shader* shader = new Shader(vertex_path, fragment_path);
-    m_shaders.insert({vertex_path + fragment_path, shader});
+    m_shaders.insert({key, shader});
     
     shader->Use();
     
