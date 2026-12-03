@@ -5,9 +5,10 @@
 
 struct HierarchyNode
 {
-    const char*         Name;
-    const char*         Type;
+    Object*             Object;
     std::vector<int>    ChildIndices = {};
+    
+    static void OnClick(class Object* object);
     
     static void DisplayNode(const HierarchyNode node, const std::vector<HierarchyNode> all_nodes)
     {
@@ -15,15 +16,21 @@ struct HierarchyNode
         ImGui::TableNextColumn();
 
         constexpr ImGuiTreeNodeFlags node_base_flags = ImGuiTreeNodeFlags_SpanAllColumns | ImGuiTreeNodeFlags_DefaultOpen | ImGuiTreeNodeFlags_DrawLinesFull;
-        ImGuiTreeNodeFlags node_flags = node_base_flags  | ImGuiTreeNodeFlags_OpenOnDoubleClick | ImGuiTreeNodeFlags_OpenOnArrow;
-        ImGuiTreeNodeFlags node_leaf_flags = node_base_flags | ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen;
+        constexpr ImGuiTreeNodeFlags node_flags = node_base_flags  | ImGuiTreeNodeFlags_OpenOnDoubleClick | ImGuiTreeNodeFlags_OpenOnArrow;
+        constexpr ImGuiTreeNodeFlags node_leaf_flags = node_base_flags | ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen;
 
+        std::string name = node.Object->GetName();
+        std::string type_name = typeid(*node.Object).name();
+        type_name.erase(0, type_name.find_first_of(' ') + 1);
+        
         if (!node.ChildIndices.empty())
         {
-            if (ImGui::TreeNodeEx(node.Name, node_flags))
+            if (ImGui::TreeNodeEx(name.c_str(), node_flags))
             {
+                if (ImGui::IsItemClicked()) { OnClick(node.Object); }
+                
                 ImGui::TableNextColumn();
-                ImGui::TextUnformatted(node.Type);
+                ImGui::TextUnformatted(type_name.c_str());
 
                 for (const int& child_index : node.ChildIndices)
                     DisplayNode(all_nodes[child_index], all_nodes);
@@ -31,25 +38,25 @@ struct HierarchyNode
                 ImGui::TreePop();
             }
         }
-        else if (ImGui::TreeNodeEx(node.Name, node_leaf_flags))
+        else if (ImGui::TreeNodeEx(name.c_str(), node_leaf_flags))
         {
+            if (ImGui::IsItemClicked()) { OnClick(node.Object); }
+            
             ImGui::TableNextColumn();
-            ImGui::TextUnformatted(node.Type);
+            ImGui::TextUnformatted(type_name.c_str());
         }
     }
 };
 
 class HierarchyUI: public BaseUIElement
 {
-    std::vector<HierarchyNode> m_nodes = {
-        { "root", "Object", {1, 3}},
-        { "Camera", "Camera", {2}},
-        { "Controller", "Controller"},
-        { "Soule","Mesh"},
-    };
+    std::vector<HierarchyNode> m_nodes;
+
+private:
+    void AddNodes(Object* object);
     
 public:
     void Render() override;
-    
-    void Populate(Object* const& root);
+
+    void PopulateTree(Object* const& root);
 };

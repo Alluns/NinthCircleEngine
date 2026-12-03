@@ -1,5 +1,14 @@
 #include "HierarchyUI.h"
 
+#include <iostream>
+
+#include "../NEngine.h"
+
+void HierarchyNode::OnClick(::Object* object)
+{
+    std::cout << "You just clicked: " << object->GetName() << "\n";
+}
+
 void HierarchyUI::Render()
 {
     BaseUIElement::Render();
@@ -14,16 +23,45 @@ void HierarchyUI::Render()
         ImGui::TableSetupColumn("Name", ImGuiTableColumnFlags_NoHide);
         ImGui::TableSetupColumn("Type", ImGuiTableColumnFlags_WidthFixed, text_base_width * 12.0f);
         ImGui::TableHeadersRow();
-        
-        HierarchyNode::DisplayNode(m_nodes[0], m_nodes);
 
+        if (!m_nodes.empty())
+        {
+            HierarchyNode::DisplayNode(m_nodes[0], m_nodes);
+        }
+        else
+        {
+            // TODO: This should only be run when the hierarchy changes in 'NEngine'
+            PopulateTree(NEngine::GetWorld()->GetRoot());
+        }
+        
         ImGui::EndTable();
     }
     
     ImGui::End();
 }
 
-void HierarchyUI::Populate(Object* const& root)
+void HierarchyUI::PopulateTree(Object* const& root)
 {
+    m_nodes.clear();
     
+    AddNodes(root);
+}
+
+void HierarchyUI::AddNodes(Object* object)
+{
+    m_nodes.emplace_back(object);
+    
+    if (std::vector<Object*> children = object->GetAllChildren(); !children.empty())
+    {
+        const size_t my_index = m_nodes.size() - 1;
+        std::vector<int> child_indices = {};
+        
+        for (Object* const& child : children)
+        {
+            child_indices.emplace_back(m_nodes.size());
+            AddNodes(child);
+        }
+    
+        m_nodes[my_index].ChildIndices = std::move(child_indices);
+    }
 }
