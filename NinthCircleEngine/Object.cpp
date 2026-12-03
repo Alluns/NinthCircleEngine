@@ -7,6 +7,11 @@ Object::~Object()
         delete child;
 }
 
+Object::Object(const std::string& name)
+{
+    m_name = name;
+}
+
 void Object::Update(const float delta_time)
 {
     for (Object*& child : m_children)

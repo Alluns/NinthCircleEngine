@@ -7,7 +7,7 @@
 class Object
 {
     Transform m_transform = Transform::zero();
-    std::string m_name = "Unnamed";
+    std::string m_name = "Object";
     
     glm::vec3 m_forward  = {0, 0, -1.0f};
     glm::vec3 m_up       = {0, 1.0f, 0};
@@ -18,6 +18,8 @@ class Object
     
 public:
     virtual ~Object();
+    explicit Object() = default;
+    explicit Object(const std::string& name);
     
     virtual void Update(float delta_time);
     virtual void Draw();

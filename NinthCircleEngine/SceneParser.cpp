@@ -200,7 +200,7 @@ void SceneParser::LoadScene(const std::string& path)
     std::cout << "Finished loading file: " << path << "\n";
     
     delete NEngine::GetWorld()->GetRoot();
-    NEngine::GetWorld()->SetRoot(objects_list["./root"]);
+    // NEngine::GetWorld()->SetRoot(objects_list["./root"]);
     
     std::cout << "Finished replacing objects. \n";
     

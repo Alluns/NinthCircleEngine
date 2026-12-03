@@ -16,7 +16,7 @@ bool NEngine::InitializeGLFW()
         return false;
     }
     
-    GLFWwindow* window = glfwCreateWindow(1080, 720, "Ninth Circle Engine", nullptr, nullptr);
+    GLFWwindow* window = glfwCreateWindow(1920, 1080, "Ninth Circle Engine", nullptr, nullptr);
     glfwMakeContextCurrent(window);
     
     return true;
@@ -40,11 +40,11 @@ bool NEngine::InitializeGLAD()
 
 bool NEngine::InitializeEngine()
 {
-    m_root->SetName("root");
+    // Set the working directory path
+    std::string path = std::filesystem::current_path().string();
+    std::ranges::replace(path, '\\', '/');
     
-    // Get the working directory path
-    m_root_path =  std::filesystem::current_path().string();
-    std::ranges::replace(m_root_path, '\\', '/');
+    SetProjectPath(path);
     
     // TODO: Remove this when scene loading has been implemented
     Camera* camera = new Camera();
@@ -56,27 +56,27 @@ bool NEngine::InitializeEngine()
     
     AssetManager* asset_manager = AssetManager::GetInstance();
     
-    asset_manager->LoadShader(m_root_path + "/assets/shaders/simpleShader.vert.glsl", m_root_path + "/assets/shaders/simpleShader.frag.glsl");
+    asset_manager->LoadShader(GetProjectPath() + "/assets/shaders/simpleShader.vert.glsl", GetProjectPath() + "/assets/shaders/simpleShader.frag.glsl");
     
-    Mesh* mesh = new Mesh({}, asset_manager->LoadStaticMeshes(m_root_path + "/assets/static_meshes/soule.obj"), AssetManager::GetInstance()->GetAllShaders().at(m_root_path + "/assets/shaders/simpleShader.vert.glsl" + " " + m_root_path + "/assets/shaders/simpleShader.frag.glsl"));
+    Mesh* mesh = new Mesh({}, asset_manager->LoadStaticMeshes(GetProjectPath() + "/assets/static_meshes/soule.obj"), AssetManager::GetInstance()->GetAllShaders().at(GetProjectPath() + "/assets/shaders/simpleShader.vert.glsl" + " " + GetProjectPath() + "/assets/shaders/simpleShader.frag.glsl"));
     mesh->SetName("Soule");
     mesh->SetParent(GetRoot());
     
     for (auto& static_mesh : mesh->m_static_meshes)
     {
         // TODO: Make this the default texture for any static_mesh without one (nullptr)
-        static_mesh->m_texture = asset_manager->LoadTexture(m_root_path + "/assets/textures/missing_texture.png");
+        static_mesh->m_texture = asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/missing_texture.png");
     }
     
-    mesh->m_static_meshes[0]->m_texture = asset_manager->LoadTexture(m_root_path + "/assets/textures/soule/Dress.png");
-    mesh->m_static_meshes[1]->m_texture = asset_manager->LoadTexture(m_root_path + "/assets/textures/white.png");
-    mesh->m_static_meshes[2]->m_texture = asset_manager->LoadTexture(m_root_path + "/assets/textures/soule/Eyes.png");
-    mesh->m_static_meshes[3]->m_texture = asset_manager->LoadTexture(m_root_path + "/assets/textures/soule/Tail.png");
-    mesh->m_static_meshes[4]->m_texture = asset_manager->LoadTexture(m_root_path + "/assets/textures/soule/Pumps.png");
-    mesh->m_static_meshes[5]->m_texture = asset_manager->LoadTexture(m_root_path + "/assets/textures/soule/Horns.png");
-    mesh->m_static_meshes[6]->m_texture = asset_manager->LoadTexture(m_root_path + "/assets/textures/soule/Hair.png");
-    mesh->m_static_meshes[7]->m_texture = asset_manager->LoadTexture(m_root_path + "/assets/textures/soule/Body.png");
-    mesh->m_static_meshes[8]->m_texture = asset_manager->LoadTexture(m_root_path + "/assets/textures/black.png");
+    mesh->m_static_meshes[0]->m_texture = asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Dress.png");
+    mesh->m_static_meshes[1]->m_texture = asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/white.png");
+    mesh->m_static_meshes[2]->m_texture = asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Eyes.png");
+    mesh->m_static_meshes[3]->m_texture = asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Tail.png");
+    mesh->m_static_meshes[4]->m_texture = asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Pumps.png");
+    mesh->m_static_meshes[5]->m_texture = asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Horns.png");
+    mesh->m_static_meshes[6]->m_texture = asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Hair.png");
+    mesh->m_static_meshes[7]->m_texture = asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Body.png");
+    mesh->m_static_meshes[8]->m_texture = asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/black.png");
     
     return true;
 }

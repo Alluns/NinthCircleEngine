@@ -13,9 +13,9 @@ class NEngine
     float m_last_frame = 0.0f;
     double m_engine_time_milliseconds = 0.0f; 
     
-    Object* m_root = new Object;
+    Object* m_root = new Object("root");
     
-    std::string m_root_path;
+    std::string m_project_path;
     
 private:
     NEngine() = default;
@@ -28,7 +28,9 @@ private:
     void Update();
     void Logic();
     void Render();
-
+    
+    void SetRoot(Object* object) { m_root = object; }
+    void SetProjectPath(const std::string& path) { m_project_path = path; }
     
 public:
     NEngine(NEngine &other) = delete;
@@ -42,11 +44,10 @@ public:
      * @return The scene's root object, or 'nullptr' if the scene doesn't have any objects.
      */
     Object* GetRoot() const { return m_root; }
-    void SetRoot(Object* object) { m_root = object; }
     
     float DeltaTime() const { return m_delta_time; }
     double GetTime() const { return m_engine_time_milliseconds; }
     int GetTimeSeconds() const { return static_cast<int>(floor(m_engine_time_milliseconds / 1000)); }
     
-    std::string GetRootPath() { return m_root_path; }
+    std::string GetProjectPath() { return m_project_path; }
 };
