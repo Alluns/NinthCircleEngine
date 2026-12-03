@@ -5,7 +5,7 @@
 
 class Transform
 {
-public:
+private:
     glm::vec3 m_position;
     glm::vec3 m_rotation;
     glm::vec3 m_scale;
@@ -17,6 +17,16 @@ public:
     Transform operator+(const Transform& other) const;
 
     static Transform zero() { return {{0, 0, 0}, {0, 0, 0}, {1, 1, 1}}; }
-
-    glm::mat4 To4xMatrix();
+    
+    
+    glm::vec3 GetPosition() const { return m_position; }
+    void SetPosition(const glm::vec3 position)  { m_position = position; }
+    
+    glm::vec3 GetRotation() const { return m_rotation; }
+    void SetRotation(const glm::vec3 rotation)  { m_rotation = rotation; }
+    
+    glm::vec3 GetScale() const { return m_scale; }
+    void SetScale(const glm::vec3 scale)  { m_scale = scale; }
+    
+    glm::mat4 Get4xMatrix();
 };

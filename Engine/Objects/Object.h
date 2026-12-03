@@ -41,16 +41,16 @@ public:
     void SetTransform(const Transform& transform) { m_transform = transform; }
     
     glm::vec3 GetPosition() const;
-    glm::vec3 GetLocalPosition() const { return m_transform.m_position; }
-    void SetPosition(const glm::vec3 position) { m_transform.m_position = position; }
+    glm::vec3 GetLocalPosition() const { return m_transform.GetPosition(); }
+    void SetPosition(const glm::vec3 position) { m_transform.SetPosition(position); }
     
     glm::vec3 GetRotation() const;
-    glm::vec3 GetLocalRotation() const { return m_transform.m_rotation; }
-    void SetRotation(const glm::vec3 rotation) { m_transform.m_rotation = rotation; }
+    glm::vec3 GetLocalRotation() const { return m_transform.GetRotation(); }
+    void SetRotation(const glm::vec3 rotation) { m_transform.SetRotation(rotation); }
     
     glm::vec3 GetScale() const;
-    glm::vec3 GetLocalScale() const { return m_transform.m_scale; }
-    void SetScale(const glm::vec3 scale) { m_transform.m_scale = scale; }
+    glm::vec3 GetLocalScale() const { return m_transform.GetScale(); }
+    void SetScale(const glm::vec3 scale) { m_transform.SetScale(scale); }
     
     
     Object* GetParent() const { return m_parent; }

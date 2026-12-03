@@ -72,10 +72,9 @@ void SceneParser::SaveObjects(Object* object, std::string current_path)
     // object transform
     std::string transform;
     
-    Transform t = object->GetLocalTransform();
-    glm::vec3 p = t.m_position;
-    glm::vec3 r = t.m_rotation;
-    glm::vec3 s = t.m_scale;
+    glm::vec3 p = object->GetLocalPosition();
+    glm::vec3 r = object->GetLocalRotation();
+    glm::vec3 s = object->GetLocalScale();
 
     std::stringstream ss;
     

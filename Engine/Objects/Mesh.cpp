@@ -16,7 +16,7 @@ Mesh::Mesh(const Transform& transform, StaticMesh* static_mesh, Shader* shader)
 
 void Mesh::Draw()
 {
-    m_transMat = GetTransform().To4xMatrix();
+    m_transMat = GetTransform().Get4xMatrix();
     
     for (StaticMesh*& static_mesh : m_static_meshes)
     {

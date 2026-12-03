@@ -25,7 +25,7 @@ Transform Transform::operator+(const Transform& other) const
     };
 }
 
-glm::mat4 Transform::To4xMatrix()
+glm::mat4 Transform::Get4xMatrix()
 {
     glm::mat4 matrix = glm::mat4(1.0f);
     
