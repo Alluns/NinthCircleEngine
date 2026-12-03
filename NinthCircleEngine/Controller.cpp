@@ -29,8 +29,8 @@ void Controller::Update(const float delta_time)
     
         delta *= m_mouse_sensitivity;
     
-        m_yaw   += delta.x;
-        m_pitch -= delta.y;
+        m_yaw   += static_cast<float>(delta.x);
+        m_pitch -= static_cast<float>(delta.y);
     
         m_pitch = std::clamp(m_pitch, -89.0f, 89.0f);
     
