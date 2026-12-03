@@ -114,7 +114,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
-      <AdditionalIncludeDirectories>$(SolutionDir)Dependencies\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Dependencies\include;%(AdditionalIncludeDirectories);$(Solutiondir)\Engine\imgui-docking\;$(Solutiondir)\Engine\imgui-docking\backends;$(Solutiondir)\Engine\imgui-docking\misc;</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
@@ -169,6 +169,14 @@
     <ClCompile Include="AssetManager.cpp" />
     <ClCompile Include="assets\shapes\Sphere.cpp" />
     <ClCompile Include="glad\glad.c" />
+    <ClCompile Include="imgui-docking\backends\imgui_impl_glfw.cpp" />
+    <ClCompile Include="imgui-docking\backends\imgui_impl_opengl3.cpp" />
+    <ClCompile Include="imgui-docking\imgui.cpp" />
+    <ClCompile Include="imgui-docking\imgui_demo.cpp" />
+    <ClCompile Include="imgui-docking\imgui_draw.cpp" />
+    <ClCompile Include="imgui-docking\imgui_tables.cpp" />
+    <ClCompile Include="imgui-docking\imgui_widgets.cpp" />
+    <ClCompile Include="imgui-docking\misc\cpp\imgui_stdlib.cpp" />
     <ClCompile Include="InputManager.cpp" />
     <ClCompile Include="main.cpp">
       <RuntimeLibrary>MultiThreadedDebugDll</RuntimeLibrary>
@@ -646,6 +654,16 @@
     <ClInclude Include="assets\shapes\Pyramid.h" />
     <ClInclude Include="assets\shapes\Sphere.h" />
     <ClInclude Include="Debugging.h" />
+    <ClInclude Include="imgui-docking\backends\imgui_impl_glfw.h" />
+    <ClInclude Include="imgui-docking\backends\imgui_impl_opengl3.h" />
+    <ClInclude Include="imgui-docking\backends\imgui_impl_opengl3_loader.h" />
+    <ClInclude Include="imgui-docking\imconfig.h" />
+    <ClInclude Include="imgui-docking\imgui.h" />
+    <ClInclude Include="imgui-docking\imgui_internal.h" />
+    <ClInclude Include="imgui-docking\imstb_rectpack.h" />
+    <ClInclude Include="imgui-docking\imstb_textedit.h" />
+    <ClInclude Include="imgui-docking\imstb_truetype.h" />
+    <ClInclude Include="imgui-docking\misc\cpp\imgui_stdlib.h" />
     <ClInclude Include="InputManager.h" />
     <ClInclude Include="NEngine.h" />
     <ClInclude Include="OBJ-Loader\OBJ_Loader.h" />
@@ -677,9 +695,25 @@
     <Content Include="assets\textures\soule\Tail.png" />
     <Content Include="assets\textures\white.png" />
     <Content Include="config.txt" />
+    <Content Include="imgui-docking\.editorconfig" />
+    <Content Include="imgui-docking\.gitattributes" />
+    <Content Include="imgui-docking\.gitignore" />
+    <Content Include="imgui-docking\LICENSE.txt" />
+    <Content Include="imgui-docking\misc\cpp\README.txt" />
+    <Content Include="imgui-docking\misc\debuggers\imgui.gdb" />
+    <Content Include="imgui-docking\misc\debuggers\imgui.natstepfilter" />
+    <Content Include="imgui-docking\misc\debuggers\imgui_lldb.py" />
+    <Content Include="imgui-docking\misc\debuggers\README.txt" />
+    <Content Include="imgui-docking\misc\fonts\Cousine-Regular.ttf" />
+    <Content Include="imgui-docking\misc\fonts\DroidSans.ttf" />
+    <Content Include="imgui-docking\misc\fonts\Karla-Regular.ttf" />
+    <Content Include="imgui-docking\misc\fonts\ProggyClean.ttf" />
+    <Content Include="imgui-docking\misc\fonts\ProggyTiny.ttf" />
+    <Content Include="imgui-docking\misc\fonts\Roboto-Medium.ttf" />
+    <Content Include="imgui-docking\misc\README.txt" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="imgui-docking\" />
+    <Natvis Include="imgui-docking\misc\debuggers\imgui.natvis" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

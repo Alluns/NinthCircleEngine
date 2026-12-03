@@ -23,11 +23,13 @@ private:
     // bool LoadConfig();
     bool InitializeGLFW();
     bool InitializeGLAD();
+    bool InitializeImGui();
     bool InitializeEngine();
     
     void Update();
     void Logic();
     void Render();
+    void RenderImGui();
     
     void SetRoot(Object* object) { m_root = object; }
     void SetProjectPath(const std::string& path) { m_project_path = path; }

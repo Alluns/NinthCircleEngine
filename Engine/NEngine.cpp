@@ -1,5 +1,9 @@
 #include "NEngine.h"
 
+#include "imgui-docking/imgui.h"
+#include "imgui_impl_glfw.h"
+#include "imgui_impl_opengl3.h"
+
 #include "AssetManager.h"
 #include "Objects/Camera.h"
 #include "InputManager.h"
@@ -7,6 +11,21 @@
 #include "Objects/Controller.h"
 #include "SceneParser.h"
 
+
+void NEngine::Start()
+{
+    if (!InitializeGLFW())   { Exit(); }
+    if (!InitializeGLAD())   { Exit(); }
+    if (!InitializeEngine()) { Exit(); }
+    if (!InitializeImGui())  { Exit(); }
+    
+    Update();
+}
+
+void NEngine::Exit()
+{
+    m_is_running = false;
+}
 
 bool NEngine::InitializeGLFW()
 {
@@ -38,13 +57,27 @@ bool NEngine::InitializeGLAD()
     return true;
 }
 
+bool NEngine::InitializeImGui()
+{
+    IMGUI_CHECKVERSION();
+    ImGui::CreateContext();
+    ImGuiIO& io = ImGui::GetIO();
+    
+    ImGui::StyleColorsDark();
+    ImGui_ImplGlfw_InitForOpenGL(glfwGetCurrentContext(), true);
+    ImGui_ImplOpenGL3_Init("#version 330");
+    
+    return true;
+}
+
 bool NEngine::InitializeEngine()
 {
     // Set the working directory path
     std::string path = std::filesystem::current_path().string();
     std::ranges::replace(path, '\\', '/');
-    
     SetProjectPath(path);
+    
+    
     
     // TODO: Remove this when scene loading has been implemented
     Camera* camera = new Camera();
@@ -139,19 +172,26 @@ void NEngine::Render()
         }
     }
     
+    RenderImGui();
+    
     glfwSwapBuffers(glfwGetCurrentContext());
 }
 
-void NEngine::Start()
+void NEngine::RenderImGui()
 {
-    if (!InitializeGLFW())   { Exit(); }
-    if (!InitializeGLAD())   { Exit(); }
-    if (!InitializeEngine()) { Exit(); }
+    ImGui_ImplOpenGL3_NewFrame();
+    ImGui_ImplGlfw_NewFrame();
+    ImGui::NewFrame();
     
-    Update();
-}
+    ImGui::Begin("Test");
 
-void NEngine::Exit()
-{
-    m_is_running = false;
+    if (ImGui::Button("Test button"))
+    {
+        std::cout << "Pressed button\n";
+    }
+    
+    ImGui::End();
+    
+    ImGui::Render();
+    ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }
