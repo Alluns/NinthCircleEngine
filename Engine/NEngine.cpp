@@ -77,7 +77,8 @@ bool NEngine::InitializeEngine()
     std::ranges::replace(path, '\\', '/');
     SetProjectPath(path);
     
-    
+    // TODO: Add a check to see if this is the first time the engine is started
+    m_engine_ui->LoadDefaultLayout();
     
     // TODO: Remove this when scene loading has been implemented
     Camera* camera = new Camera();
@@ -172,26 +173,7 @@ void NEngine::Render()
         }
     }
     
-    RenderImGui();
+    m_engine_ui->Render();
     
     glfwSwapBuffers(glfwGetCurrentContext());
-}
-
-void NEngine::RenderImGui()
-{
-    ImGui_ImplOpenGL3_NewFrame();
-    ImGui_ImplGlfw_NewFrame();
-    ImGui::NewFrame();
-    
-    ImGui::Begin("Test");
-
-    if (ImGui::Button("Test button"))
-    {
-        std::cout << "Pressed button\n";
-    }
-    
-    ImGui::End();
-    
-    ImGui::Render();
-    ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }

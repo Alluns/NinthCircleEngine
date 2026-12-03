@@ -647,6 +647,8 @@
     <ClCompile Include="stb_image\stb_images.cpp" />
     <ClCompile Include="Texture.cpp" />
     <ClCompile Include="Transform.cpp" />
+    <ClCompile Include="UI\EngineUI.cpp" />
+    <ClCompile Include="UI\HierarchyUI.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AssetManager.h" />
@@ -678,6 +680,9 @@
     <ClInclude Include="stb_image\stb_image.h" />
     <ClInclude Include="Texture.h" />
     <ClInclude Include="Transform.h" />
+    <ClInclude Include="UI\BaseUIElement.h" />
+    <ClInclude Include="UI\EngineUI.h" />
+    <ClInclude Include="UI\HierarchyUI.h" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="assets\shaders\simpleShader.frag.glsl" />

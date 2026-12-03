@@ -3,6 +3,7 @@
 #include <filesystem>
 
 #include "Objects/Object.h"
+#include "UI/EngineUI.h"
 
 class NEngine
 {
@@ -13,9 +14,11 @@ class NEngine
     float m_last_frame = 0.0f;
     double m_engine_time_milliseconds = 0.0f; 
     
+    std::string m_project_path;
+    
     Object* m_root = new Object("root");
     
-    std::string m_project_path;
+    EngineUI* m_engine_ui = new EngineUI;
     
 private:
     NEngine() = default;
@@ -29,7 +32,6 @@ private:
     void Update();
     void Logic();
     void Render();
-    void RenderImGui();
     
     void SetRoot(Object* object) { m_root = object; }
     void SetProjectPath(const std::string& path) { m_project_path = path; }
