@@ -1,8 +1,8 @@
-#include "NinthCircleEngineContext.h"
+#include "NEngine.h"
 
 int main(int argc, char* argv[])
 {
-    NinthCircleEngineContext::Engine()->Start();
+    NEngine::GetWorld()->Start();
     
     return 0;
 }

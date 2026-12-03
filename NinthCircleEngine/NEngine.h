@@ -4,9 +4,9 @@
 
 #include "Object.h"
 
-class NinthCircleEngineContext
+class NEngine
 {
-    static inline NinthCircleEngineContext* m_singleton;
+    static inline NEngine* m_singleton;
     
     bool m_is_running = true;
     float m_delta_time = 0.0f;
@@ -18,7 +18,7 @@ class NinthCircleEngineContext
     std::string m_root_path;
     
 private:
-    NinthCircleEngineContext() = default;
+    NEngine() = default;
     
     // bool LoadConfig();
     bool InitializeGLFW();
@@ -31,9 +31,9 @@ private:
 
     
 public:
-    NinthCircleEngineContext(NinthCircleEngineContext &other) = delete;
-    void operator=(const NinthCircleEngineContext&) = delete;
-    static NinthCircleEngineContext* Engine() { return !m_singleton ? m_singleton = new NinthCircleEngineContext : m_singleton; }
+    NEngine(NEngine &other) = delete;
+    void operator=(const NEngine&) = delete;
+    static NEngine* GetWorld() { return !m_singleton ? m_singleton = new NEngine : m_singleton; }
     
     void Start();
     void Exit();

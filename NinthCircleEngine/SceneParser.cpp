@@ -8,7 +8,7 @@
 #include "Camera.h"
 #include "Controller.h"
 #include "Mesh.h"
-#include "NinthCircleEngineContext.h"
+#include "NEngine.h"
 
 std::string SceneParser::GetTypeSpecificString(Object* const& object)
 {
@@ -165,7 +165,7 @@ void SceneParser::SaveScene(const std::string& path)
 {
     m_output.open(path);
     
-    SaveObjects(NinthCircleEngineContext::Engine()->GetRoot());
+    SaveObjects(NEngine::GetWorld()->GetRoot());
     
     m_output.close();
     
@@ -199,8 +199,8 @@ void SceneParser::LoadScene(const std::string& path)
     
     std::cout << "Finished loading file: " << path << "\n";
     
-    delete NinthCircleEngineContext::Engine()->GetRoot();
-    NinthCircleEngineContext::Engine()->SetRoot(objects_list["./root"]);
+    delete NEngine::GetWorld()->GetRoot();
+    NEngine::GetWorld()->SetRoot(objects_list["./root"]);
     
     std::cout << "Finished replacing objects. \n";
     

@@ -248,7 +248,7 @@
       <AdditionalIncludeDirectories>C:\Users\allan.backman\Documents\NinthCircleEngine\Dependencies\include;</AdditionalIncludeDirectories>
       <LinkCompiled>true</LinkCompiled>
     </ClCompile>
-    <ClCompile Include="NinthCircleEngineContext.cpp" />
+    <ClCompile Include="NEngine.cpp" />
     <ClCompile Include="Object.cpp" />
     <ClCompile Include="Controller.cpp" />
     <ClCompile Include="SceneParser.cpp" />
@@ -345,7 +345,7 @@
     <ClInclude Include="Debugging.h" />
     <ClInclude Include="InputManager.h" />
     <ClInclude Include="Mesh.h" />
-    <ClInclude Include="NinthCircleEngineContext.h" />
+    <ClInclude Include="NEngine.h" />
     <ClInclude Include="OBJ-Loader\OBJ_Loader.h" />
     <ClInclude Include="Object.h" />
     <ClInclude Include="Controller.h" />

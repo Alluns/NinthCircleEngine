@@ -1,4 +1,4 @@
-#include "NinthCircleEngineContext.h"
+#include "NEngine.h"
 
 #include "AssetManager.h"
 #include "Camera.h"
@@ -8,7 +8,7 @@
 #include "SceneParser.h"
 
 
-bool NinthCircleEngineContext::InitializeGLFW()
+bool NEngine::InitializeGLFW()
 {
     if (!glfwInit())
     {
@@ -22,7 +22,7 @@ bool NinthCircleEngineContext::InitializeGLFW()
     return true;
 }
 
-bool NinthCircleEngineContext::InitializeGLAD()
+bool NEngine::InitializeGLAD()
 {
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
     {
@@ -38,7 +38,7 @@ bool NinthCircleEngineContext::InitializeGLAD()
     return true;
 }
 
-bool NinthCircleEngineContext::InitializeEngine()
+bool NEngine::InitializeEngine()
 {
     m_root->SetName("root");
     
@@ -81,7 +81,7 @@ bool NinthCircleEngineContext::InitializeEngine()
     return true;
 }
 
-void NinthCircleEngineContext::Update()
+void NEngine::Update()
 {
     while (m_is_running)
     {
@@ -90,7 +90,7 @@ void NinthCircleEngineContext::Update()
     }
 }
 
-void NinthCircleEngineContext::Logic()
+void NEngine::Logic()
 {
     InputManager::GetInstance()->Update();
     
@@ -113,20 +113,12 @@ void NinthCircleEngineContext::Logic()
     if (InputManager::GetInstance()->IsKeyJustPressed(GLFW_KEY_F))
         InputManager::GetInstance()->IsFocused(!InputManager::GetInstance()->IsFocused());
     
-    // Save current scene to a file
-    if (InputManager::GetInstance()->IsKeyJustPressed(GLFW_KEY_U))
-        SceneParser::GetInstance()->SaveScene("C:/Users/allan.backman/Desktop/SAVE_FILE.TXT");
-    
-    // Load the file at the specified path
-    if (InputManager::GetInstance()->IsKeyJustPressed(GLFW_KEY_I))
-        SceneParser::GetInstance()->LoadScene("C:/Users/allan.backman/Desktop/SAVE_FILE.TXT");
-    
     // Update objects
     if (GetRoot())
         GetRoot()->Update(DeltaTime());
 }
 
-void NinthCircleEngineContext::Render()
+void NEngine::Render()
 {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     glClearColor(0.1f, 0.17f, 0.34f, 1.0f);
@@ -150,7 +142,7 @@ void NinthCircleEngineContext::Render()
     glfwSwapBuffers(glfwGetCurrentContext());
 }
 
-void NinthCircleEngineContext::Start()
+void NEngine::Start()
 {
     if (!InitializeGLFW())   { Exit(); }
     if (!InitializeGLAD())   { Exit(); }
@@ -159,7 +151,7 @@ void NinthCircleEngineContext::Start()
     Update();
 }
 
-void NinthCircleEngineContext::Exit()
+void NEngine::Exit()
 {
     m_is_running = false;
 }
