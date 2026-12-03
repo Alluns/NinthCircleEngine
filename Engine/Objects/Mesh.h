@@ -1,7 +1,7 @@
 #pragma once
 #include "Object.h"
-#include "StaticMesh.h"
-#include "Shader.h"
+#include "../StaticMesh.h"
+#include "../Shader.h"
 
 class Mesh: public Object
 {

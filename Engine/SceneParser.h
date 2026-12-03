@@ -3,7 +3,7 @@
 #include <fstream>
 #include <map>
 
-#include "Object.h"
+#include "Objects/Object.h"
 
 class SceneParser
 {

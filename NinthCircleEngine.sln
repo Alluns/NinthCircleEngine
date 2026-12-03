@@ -1,6 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "NinthCircleEngine", "NinthCircleEngine\NinthCircleEngine.vcxproj", "{011923FA-94E3-41B2-87BD-84A12CECEA65}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Engine", "Engine\Engine.vcxproj", "{011923FA-94E3-41B2-87BD-84A12CECEA65}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

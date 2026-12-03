@@ -5,9 +5,9 @@
 #include <set>
 
 #include "AssetManager.h"
-#include "Camera.h"
-#include "Controller.h"
-#include "Mesh.h"
+#include "Objects/Camera.h"
+#include "Objects/Controller.h"
+#include "Objects/Mesh.h"
 #include "NEngine.h"
 
 std::string SceneParser::GetTypeSpecificString(Object* const& object)

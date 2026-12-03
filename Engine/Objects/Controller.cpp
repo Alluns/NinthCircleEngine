@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <glm/trigonometric.hpp>
 
-#include "InputManager.h"
+#include "../InputManager.h"
 
 Controller::Controller(Object* parent)
 {

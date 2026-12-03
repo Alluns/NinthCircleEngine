@@ -1,10 +1,10 @@
 #include "NEngine.h"
 
 #include "AssetManager.h"
-#include "Camera.h"
+#include "Objects/Camera.h"
 #include "InputManager.h"
-#include "Mesh.h"
-#include "Controller.h"
+#include "Objects/Mesh.h"
+#include "Objects/Controller.h"
 #include "SceneParser.h"
 
 

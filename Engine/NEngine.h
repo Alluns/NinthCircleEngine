@@ -2,7 +2,7 @@
 
 #include <filesystem>
 
-#include "Object.h"
+#include "Objects/Object.h"
 
 class NEngine
 {
