@@ -1,12 +1,16 @@
 #include "HierarchyUI.h"
 
-#include <iostream>
-
+#include "EngineUI.h"
+#include "PropertiesUI.h"
 #include "../NEngine.h"
 
 void HierarchyNode::OnClick(::Object* object)
 {
-    std::cout << "You just clicked: " << object->GetName() << "\n";
+    for (BaseUIElement* const& element : EngineUI::GetInstance()->GetUIElements())
+    {
+        if (typeid(*element) == typeid(PropertiesUI))
+            dynamic_cast<PropertiesUI*>(element)->Populate(object);
+    }
 }
 
 void HierarchyUI::Render()

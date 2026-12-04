@@ -649,6 +649,7 @@
     <ClCompile Include="Transform.cpp" />
     <ClCompile Include="UI\EngineUI.cpp" />
     <ClCompile Include="UI\HierarchyUI.cpp" />
+    <ClCompile Include="UI\PropertiesUI.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AssetManager.h" />
@@ -683,6 +684,8 @@
     <ClInclude Include="UI\BaseUIElement.h" />
     <ClInclude Include="UI\EngineUI.h" />
     <ClInclude Include="UI\HierarchyUI.h" />
+    <ClInclude Include="UI\PropertiesUI.h" />
+    <ClInclude Include="UI\PropertiesUIProperty.h" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="assets\shaders\simpleShader.frag.glsl" />

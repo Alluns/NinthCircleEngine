@@ -36,6 +36,7 @@ public:
     void SetUp(glm::vec3 direction)      { m_up = direction; }
     
     
+    Transform& GetTransformRef() { return m_transform; }
     Transform GetTransform() const;
     Transform GetLocalTransform() const { return m_transform; }
     void SetTransform(const Transform& transform) { m_transform = transform; }

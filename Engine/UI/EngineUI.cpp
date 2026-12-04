@@ -3,6 +3,7 @@
 #include "HierarchyUI.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
+#include "PropertiesUI.h"
 
 EngineUI::~EngineUI()
 {
@@ -29,4 +30,5 @@ void EngineUI::LoadDefaultLayout()
         delete element;
     
     m_elements.emplace_back(new HierarchyUI);
+    m_elements.emplace_back(new PropertiesUI);
 }

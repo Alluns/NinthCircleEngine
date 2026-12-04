@@ -10,7 +10,7 @@ struct HierarchyNode
     
     static void OnClick(class Object* object);
     
-    static void DisplayNode(const HierarchyNode node, const std::vector<HierarchyNode> all_nodes)
+    static void DisplayNode(const HierarchyNode node, const std::vector<HierarchyNode>& all_nodes)
     {
         ImGui::TableNextRow();
         ImGui::TableNextColumn();

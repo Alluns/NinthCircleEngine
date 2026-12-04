@@ -10,6 +10,7 @@
 #include "Objects/Mesh.h"
 #include "Objects/Controller.h"
 #include "SceneParser.h"
+#include "UI/EngineUI.h"
 
 
 void NEngine::Start()
@@ -78,7 +79,7 @@ bool NEngine::InitializeEngine()
     SetProjectPath(path);
     
     // TODO: Add a check to see if this is the first time the engine is started
-    m_engine_ui->LoadDefaultLayout();
+    EngineUI::GetInstance()->LoadDefaultLayout();
     
     // TODO: Remove this when scene loading has been implemented
     Camera* camera = new Camera();
@@ -173,7 +174,7 @@ void NEngine::Render()
         }
     }
     
-    m_engine_ui->Render();
+    EngineUI::GetInstance()->Render();
     
     glfwSwapBuffers(glfwGetCurrentContext());
 }

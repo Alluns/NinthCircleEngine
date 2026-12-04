@@ -3,7 +3,6 @@
 #include <filesystem>
 
 #include "Objects/Object.h"
-#include "UI/EngineUI.h"
 
 class NEngine
 {
@@ -17,8 +16,6 @@ class NEngine
     std::string m_project_path;
     
     Object* m_root = new Object("root");
-    
-    EngineUI* m_engine_ui = new EngineUI;
     
 private:
     NEngine() = default;
