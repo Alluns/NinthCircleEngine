@@ -1,5 +1,10 @@
 #include "PropertiesUI.h"
 
+#include <ranges>
+
+#include "../AssetManager.h"
+#include "../Objects/Mesh.h"
+
 void PropertiesUI::Render()
 {
     BaseUIElement::Render();
@@ -20,4 +25,9 @@ void PropertiesUI::Populate(Object* object)
     m_properties.clear();
     
     m_properties.emplace_back(new TransformProperty(object->GetTransformRef()));
+    
+    if (typeid(*object) == typeid(Mesh))
+    {
+        m_properties.emplace_back(new StaticMeshProperty(dynamic_cast<Mesh*>(object)->m_static_meshes));
+    }
 }
