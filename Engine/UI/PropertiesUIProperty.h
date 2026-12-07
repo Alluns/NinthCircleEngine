@@ -103,19 +103,21 @@ class StaticMeshProperty : public PropertiesUIProperty
 {
 public:
     StaticMesh* m_static_mesh;
+    int m_id;
     
-    StaticMeshProperty(StaticMesh*& static_mesh)
+    StaticMeshProperty(StaticMesh*& static_mesh, const int id)
     {
         m_static_mesh = static_mesh;
+        m_id = id;
     }
 
     void Render() override
     {
-        if (ImGui::Button("Static Mesh")) { ImGui::OpenPopup("static_mesh_popup"); }
+        if (ImGui::Button(("Static Mesh##" + std::to_string(m_id)).c_str())) { ImGui::OpenPopup(("static_mesh_popup##" + std::to_string(m_id)).c_str()); }
         ImGui::SameLine();
         ImGui::TextUnformatted(m_static_mesh ? m_static_mesh->GetName().c_str() : "<None>");
         
-        if (ImGui::BeginPopup("static_mesh_popup"))
+        if (ImGui::BeginPopup(("static_mesh_popup##" + std::to_string(m_id)).c_str()))
         {
             ImGui::SeparatorText("Static Meshes");
 
@@ -128,11 +130,11 @@ public:
 
         if (m_static_mesh)
         {
-            if (ImGui::Button("Shader")) { ImGui::OpenPopup("shader_popup"); }
+            if (ImGui::Button(("Shader##" + std::to_string(m_id)).c_str())) { ImGui::OpenPopup(("shader_popup##" + std::to_string(m_id)).c_str()); }
             ImGui::SameLine();
             ImGui::TextUnformatted(m_static_mesh->GetShader() ? m_static_mesh->GetShader()->GetName().c_str() : "<None>");
             
-            if (ImGui::BeginPopup("shader_popup"))
+            if (ImGui::BeginPopup(("shader_popup##" + std::to_string(m_id)).c_str()))
             {
                 ImGui::SeparatorText("Shaders");
 
@@ -143,11 +145,11 @@ public:
                 ImGui::EndPopup();
             }
             
-            if (ImGui::Button("Texture")) { ImGui::OpenPopup("texture_popup"); }
+            if (ImGui::Button(("Texture##" + std::to_string(m_id)).c_str())) { ImGui::OpenPopup(("texture_popup##" + std::to_string(m_id)).c_str()); }
             ImGui::SameLine();
             ImGui::TextUnformatted(m_static_mesh->GetTexture() ? m_static_mesh->GetTexture()->GetName().c_str() : "<None>");
             
-            if (ImGui::BeginPopup("texture_popup"))
+            if (ImGui::BeginPopup(("texture_popup##" + std::to_string(m_id)).c_str()))
             {
                 ImGui::SeparatorText("Textures");
 
@@ -177,10 +179,9 @@ public:
     {
         if (ImGui::CollapsingHeader(GetName().c_str(), ImGuiTreeNodeFlags_None))
         {
-            // for (int i = 0; i < m_static_meshes.size(); ++i)
-            for (int i = 0; i < 1; ++i)
+            for (int i = 0; i < m_static_meshes.size(); ++i)
             {
-                auto smp = StaticMeshProperty(m_static_meshes[i]);
+                auto smp = StaticMeshProperty(m_static_meshes[i], i);
                 smp.Render();
             }
             
