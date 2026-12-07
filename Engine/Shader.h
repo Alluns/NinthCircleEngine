@@ -8,6 +8,7 @@ class Shader
 {
 private:
     unsigned int m_shader_program;
+    std::string m_name = "None";
     
 private:
     std::string LoadShader(const char* path);
@@ -17,6 +18,8 @@ private:
 public:
     Shader() = default;
     Shader(const std::string& vertex_path, const std::string& fragment_path);
+    
+    std::string GetName() { return m_name; }
     
     void Initialize(const char* vertex_path, const char* fragment_path);
     void Use();

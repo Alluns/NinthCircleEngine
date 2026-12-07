@@ -66,43 +66,6 @@ public:
 };
 
 
-class StaticMeshProperty : public PropertiesUIProperty
-{
-    std::vector<StaticMesh*>* m_active_static_meshes;
-    
-public:
-    StaticMeshProperty(std::vector<StaticMesh*>& active_static_meshes)
-    {
-        SetName("Static Meshes");
-        m_active_static_meshes = &active_static_meshes;
-    }
-    
-    void Render() override
-    {
-        std::map<std::string, StaticMesh*> static_meshes = AssetManager::GetInstance()->GetAllStaticMeshes();
-        
-        if (ImGui::CollapsingHeader(GetName().c_str(), ImGuiTreeNodeFlags_None))
-            if (ImGui::BeginCombo("loaded", "static meshes", ImGuiComboFlags_None))
-            {
-                for (auto& [path, static_mesh_ptr] : static_meshes)
-                {
-                    bool is_selected = std::count(m_active_static_meshes->begin(), m_active_static_meshes->end(), static_mesh_ptr) > 0;
-                    
-                    if (ImGui::Selectable(path.c_str(), is_selected))
-                    {
-                        if (is_selected)
-                            m_active_static_meshes->erase(remove(m_active_static_meshes->begin(), m_active_static_meshes->end(), static_mesh_ptr), m_active_static_meshes->end());
-                        else
-                            m_active_static_meshes->emplace_back(static_mesh_ptr);
-                    }
-                        
-                }
-                ImGui::EndCombo();
-            }
-    }
-};
-
-
 class ShaderProperty : public PropertiesUIProperty
 {
     Shader* m_selected_shader = nullptr;
@@ -135,3 +98,94 @@ public:
     }
 };
 
+
+class StaticMeshProperty : public PropertiesUIProperty
+{
+public:
+    StaticMesh* m_static_mesh;
+    
+    StaticMeshProperty(StaticMesh*& static_mesh)
+    {
+        m_static_mesh = static_mesh;
+    }
+
+    void Render() override
+    {
+        if (ImGui::Button("Static Mesh")) { ImGui::OpenPopup("static_mesh_popup"); }
+        ImGui::SameLine();
+        ImGui::TextUnformatted(m_static_mesh ? m_static_mesh->GetName().c_str() : "<None>");
+        
+        if (ImGui::BeginPopup("static_mesh_popup"))
+        {
+            ImGui::SeparatorText("Static Meshes");
+
+            for (const auto& [path, static_mesh] : AssetManager::GetInstance()->GetAllStaticMeshes())
+                if (ImGui::Selectable((static_mesh->GetName() + " [" + path + "]").c_str()))
+                    m_static_mesh = static_mesh;
+            
+            ImGui::EndPopup();
+        }
+
+        if (m_static_mesh)
+        {
+            if (ImGui::Button("Shader")) { ImGui::OpenPopup("shader_popup"); }
+            ImGui::SameLine();
+            ImGui::TextUnformatted(m_static_mesh->GetShader() ? m_static_mesh->GetShader()->GetName().c_str() : "<None>");
+            
+            if (ImGui::BeginPopup("shader_popup"))
+            {
+                ImGui::SeparatorText("Shaders");
+
+                for (const auto& [path, shader] : AssetManager::GetInstance()->GetAllShaders())
+                    if (ImGui::Selectable((shader->GetName() + " [" + path + "]").c_str()))
+                        m_static_mesh->SetShader(shader);
+            
+                ImGui::EndPopup();
+            }
+            
+            if (ImGui::Button("Texture")) { ImGui::OpenPopup("texture_popup"); }
+            ImGui::SameLine();
+            ImGui::TextUnformatted(m_static_mesh->GetTexture() ? m_static_mesh->GetTexture()->GetName().c_str() : "<None>");
+            
+            if (ImGui::BeginPopup("texture_popup"))
+            {
+                ImGui::SeparatorText("Textures");
+
+                for (const auto& [path, texture] : AssetManager::GetInstance()->GetAllTextures())
+                    if (ImGui::Selectable((texture->GetName() + " [" + path + "]").c_str()))
+                        m_static_mesh->SetTexture(texture);
+            
+                ImGui::EndPopup();
+            }
+        }
+    }
+};
+
+
+class StaticMeshesProperty : public PropertiesUIProperty
+{
+public:
+    std::vector<StaticMesh*> m_static_meshes;
+    
+    StaticMeshesProperty(const std::vector<StaticMesh*>& static_meshes)
+    {
+        m_static_meshes = static_meshes;
+        SetName("Static Meshes");
+    }
+    
+    void Render() override
+    {
+        if (ImGui::CollapsingHeader(GetName().c_str(), ImGuiTreeNodeFlags_None))
+        {
+            // for (int i = 0; i < m_static_meshes.size(); ++i)
+            for (int i = 0; i < 1; ++i)
+            {
+                auto smp = StaticMeshProperty(m_static_meshes[i]);
+                smp.Render();
+            }
+            
+            if (ImGui::Button("+"))
+                m_static_meshes.emplace_back(nullptr);
+        }
+    }
+};

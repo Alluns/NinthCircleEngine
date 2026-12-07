@@ -103,18 +103,18 @@ bool NEngine::InitializeEngine()
     for (auto& static_mesh : mesh->m_static_meshes)
     {
         // TODO: Make this the default texture for any static_mesh without one (nullptr)
-        static_mesh->m_texture = asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/missing_texture.png");
+        static_mesh->SetTexture(asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/missing_texture.png"));
     }
     
-    mesh->m_static_meshes[0]->m_texture = asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Dress.png");
-    mesh->m_static_meshes[1]->m_texture = asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/white.png");
-    mesh->m_static_meshes[2]->m_texture = asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Eyes.png");
-    mesh->m_static_meshes[3]->m_texture = asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Tail.png");
-    mesh->m_static_meshes[4]->m_texture = asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Pumps.png");
-    mesh->m_static_meshes[5]->m_texture = asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Horns.png");
-    mesh->m_static_meshes[6]->m_texture = asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Hair.png");
-    mesh->m_static_meshes[7]->m_texture = asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Body.png");
-    mesh->m_static_meshes[8]->m_texture = asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/black.png");
+    mesh->m_static_meshes[0]->SetTexture(asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Dress.png"));
+    mesh->m_static_meshes[1]->SetTexture(asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/white.png"));
+    mesh->m_static_meshes[2]->SetTexture(asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Eyes.png"));
+    mesh->m_static_meshes[3]->SetTexture(asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Tail.png"));
+    mesh->m_static_meshes[4]->SetTexture(asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Pumps.png"));
+    mesh->m_static_meshes[5]->SetTexture(asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Horns.png"));
+    mesh->m_static_meshes[6]->SetTexture(asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Hair.png"));
+    mesh->m_static_meshes[7]->SetTexture(asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/soule/Body.png"));
+    mesh->m_static_meshes[8]->SetTexture(asset_manager->LoadTexture(GetProjectPath() + "/assets/textures/black.png"));
     
     return true;
 }

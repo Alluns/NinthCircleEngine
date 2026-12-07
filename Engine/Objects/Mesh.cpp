@@ -51,7 +51,7 @@ std::string Mesh::GetSaveData()
                 data += " " + loaded_static_mesh.first;
 
                 for (const std::pair<const std::string, Texture*>& texture : loaded_textures)
-                    if (static_mesh->m_texture == texture.second)
+                    if (static_mesh->GetTexture() == texture.second)
                     {
                         data += " " + texture.first;
                         break;
@@ -83,7 +83,7 @@ void Mesh::LoadData(std::stringstream& data_stream)
         data_stream >> texture_path;
         
         StaticMesh* static_mesh = loaded_static_meshes[static_mesh_path];
-        static_mesh->m_texture = AssetManager::GetInstance()->LoadTexture(texture_path);
+        static_mesh->SetTexture(AssetManager::GetInstance()->LoadTexture(texture_path));
         
         m_static_meshes.emplace_back(static_mesh);
     }

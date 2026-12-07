@@ -28,6 +28,6 @@ void PropertiesUI::Populate(Object* object)
     
     if (typeid(*object) == typeid(Mesh))
     {
-        m_properties.emplace_back(new StaticMeshProperty(dynamic_cast<Mesh*>(object)->m_static_meshes));
+        m_properties.emplace_back(new StaticMeshesProperty(dynamic_cast<Mesh*>(object)->m_static_meshes));
     }
 }

@@ -21,7 +21,7 @@ std::vector<StaticMesh*> StaticMeshLoader::LoadMeshFile(const std::string& path)
         {
             StaticMesh* static_mesh = new StaticMesh;
             
-            static_mesh->m_name = loaded_mesh.MeshName;
+            static_mesh->SetName(loaded_mesh.MeshName);
             static_mesh->InitializeMesh(reinterpret_cast<std::vector<Vertex>&>(loaded_mesh.Vertices), loaded_mesh.Indices);
             
             static_meshes.emplace_back(static_mesh);
@@ -138,7 +138,7 @@ std::vector<StaticMesh*> StaticMeshLoader::LoadMeshFile(const std::string& path)
     
     // Construct mesh
     StaticMesh* static_mesh = new StaticMesh();
-    static_mesh->m_name = name;
+    static_mesh->SetName(name);
     static_mesh->InitializeMesh(vertices, indices);
     
     return {static_mesh};

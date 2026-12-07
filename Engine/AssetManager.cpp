@@ -38,7 +38,7 @@ std::vector<StaticMesh*> AssetManager::LoadStaticMeshes(const std::string& path)
     std::vector<StaticMesh*> static_meshes = StaticMeshLoader::LoadMeshFile(path);
 
     for (StaticMesh* static_mesh : static_meshes)
-        m_static_meshes.insert({path + "/" + static_mesh->m_name, static_mesh});
+        m_static_meshes.insert({path + "/" + static_mesh->GetName(), static_mesh});
     
     return static_meshes;
 }
