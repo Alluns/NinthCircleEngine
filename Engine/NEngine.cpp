@@ -94,9 +94,10 @@ bool NEngine::InitializeEngine()
     
     AssetManager* asset_manager = AssetManager::GetInstance();
     
-    asset_manager->LoadShader(GetProjectPath() + "/assets/shaders/simpleShader.vert.glsl", GetProjectPath() + "/assets/shaders/simpleShader.frag.glsl");
+    Shader* shader = asset_manager->LoadShader(GetProjectPath() + "/assets/shaders/simpleShader.vert.glsl", GetProjectPath() + "/assets/shaders/simpleShader.frag.glsl");
+    shader->SetName("SimpleShader");
     
-    Mesh* mesh = new Mesh({}, asset_manager->LoadStaticMeshes(GetProjectPath() + "/assets/static_meshes/soule.obj"), AssetManager::GetInstance()->GetAllShaders().at(GetProjectPath() + "/assets/shaders/simpleShader.vert.glsl" + " " + GetProjectPath() + "/assets/shaders/simpleShader.frag.glsl"));
+    Mesh* mesh = new Mesh({}, asset_manager->LoadStaticMeshes(GetProjectPath() + "/assets/static_meshes/soule.obj", shader));
     mesh->SetName("Soule");
     mesh->SetParent(GetRoot());
     

@@ -20,6 +20,7 @@ public:
     Shader(const std::string& vertex_path, const std::string& fragment_path);
     
     std::string GetName() { return m_name; }
+    void SetName(const std::string& name) { m_name = name; }
     
     void Initialize(const char* vertex_path, const char* fragment_path);
     void Use();

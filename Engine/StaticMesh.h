@@ -30,7 +30,7 @@ public:
     ~StaticMesh();
     
     void InitializeMesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices);
-    void Draw(Shader* shader, glm::mat4 transform_matrix);
+    void Draw(glm::mat4 transform_matrix);
     
     std::string GetName() { return m_name; }
     void SetName(const std::string& name) { m_name = name; }

@@ -24,7 +24,7 @@ public:
     void operator=(const AssetManager&) = delete;
     static AssetManager* GetInstance() { return !m_singleton ? m_singleton = new AssetManager : m_singleton; }
     
-    std::vector<StaticMesh*> LoadStaticMeshes(const std::string& path);
+    std::vector<StaticMesh*> LoadStaticMeshes(const std::string& path, Shader* shader);
     Texture* LoadTexture(const std::string& path);
     
     std::map<std::string, StaticMesh*> GetAllStaticMeshes() { return m_static_meshes; }

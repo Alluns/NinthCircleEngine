@@ -1,5 +1,6 @@
 #include "AssetManager.h"
 
+#include <filesystem>
 #include <ranges>
 
 #include "StaticMeshLoader.h"
@@ -10,7 +11,7 @@ AssetManager::~AssetManager()
     m_static_meshes.clear();
 }
 
-std::vector<StaticMesh*> AssetManager::LoadStaticMeshes(const std::string& path)
+std::vector<StaticMesh*> AssetManager::LoadStaticMeshes(const std::string& path, Shader* shader)
 {
     bool dupe = false;
     
@@ -38,7 +39,10 @@ std::vector<StaticMesh*> AssetManager::LoadStaticMeshes(const std::string& path)
     std::vector<StaticMesh*> static_meshes = StaticMeshLoader::LoadMeshFile(path);
 
     for (StaticMesh* static_mesh : static_meshes)
+    {
+        static_mesh->SetShader(shader);
         m_static_meshes.insert({path + "/" + static_mesh->GetName(), static_mesh});
+    }
     
     return static_meshes;
 }
@@ -47,7 +51,10 @@ Texture* AssetManager::LoadTexture(const std::string& path)
 {
     if (m_textures.contains(path)) { return m_textures[path]; }
     
+    std::filesystem::path p(path);
+    
     Texture* texture = new Texture(path);
+    texture->SetName(p.filename().string());
     m_textures.insert({path, texture});
     
     return texture;

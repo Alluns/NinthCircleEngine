@@ -46,10 +46,10 @@ StaticMesh::~StaticMesh()
     if (m_VAO) glDeleteVertexArrays(1, &m_VAO);
 }
 
-void StaticMesh::Draw(Shader* shader, glm::mat4 transform_matrix)
+void StaticMesh::Draw(glm::mat4 transform_matrix)
 {
-    shader->SetMatrix4("transform", transform_matrix);
-    shader->Use();
+    m_shader->SetMatrix4("transform", transform_matrix);
+    m_shader->Use();
 
     m_texture->Use();
     
