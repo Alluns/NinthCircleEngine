@@ -5,6 +5,8 @@
 #include "imgui_impl_opengl3.h"
 #include "PropertiesUI.h"
 
+#include <GLFW/glfw3.h>
+
 EngineUI::~EngineUI()
 {
     for (BaseUIElement*& element : m_elements)
@@ -23,8 +25,10 @@ void EngineUI::Render()
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
     
-    ImGui::UpdatePlatformWindows();
-    ImGui::RenderPlatformWindowsDefault();
+    GLFWwindow* backup_current_context = glfwGetCurrentContext(); 
+    ImGui::UpdatePlatformWindows(); 
+    ImGui::RenderPlatformWindowsDefault(); 
+    glfwMakeContextCurrent(backup_current_context); 
 }
 
 void EngineUI::LoadDefaultLayout()
