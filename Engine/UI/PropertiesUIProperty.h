@@ -81,23 +81,24 @@ public:
     {
         std::map<std::string, StaticMesh*> static_meshes = AssetManager::GetInstance()->GetAllStaticMeshes();
         
-        if (ImGui::BeginCombo(GetName().c_str(), "static meshes", ImGuiComboFlags_WidthFitPreview))
-        {
-            for (auto& [path, static_mesh_ptr] : static_meshes)
+        if (ImGui::CollapsingHeader(GetName().c_str(), ImGuiTreeNodeFlags_None))
+            if (ImGui::BeginCombo("loaded", "static meshes", ImGuiComboFlags_None))
             {
-                bool is_selected = std::count(m_active_static_meshes->begin(), m_active_static_meshes->end(), static_mesh_ptr) > 0;
-                
-                if (ImGui::Selectable(path.c_str(), is_selected))
+                for (auto& [path, static_mesh_ptr] : static_meshes)
                 {
-                    if (is_selected)
-                        m_active_static_meshes->erase(remove(m_active_static_meshes->begin(), m_active_static_meshes->end(), static_mesh_ptr), m_active_static_meshes->end());
-                    else
-                        m_active_static_meshes->emplace_back(static_mesh_ptr);
-                }
+                    bool is_selected = std::count(m_active_static_meshes->begin(), m_active_static_meshes->end(), static_mesh_ptr) > 0;
                     
+                    if (ImGui::Selectable(path.c_str(), is_selected))
+                    {
+                        if (is_selected)
+                            m_active_static_meshes->erase(remove(m_active_static_meshes->begin(), m_active_static_meshes->end(), static_mesh_ptr), m_active_static_meshes->end());
+                        else
+                            m_active_static_meshes->emplace_back(static_mesh_ptr);
+                    }
+                        
+                }
+                ImGui::EndCombo();
             }
-            ImGui::EndCombo();
-        }
     }
 };
 
