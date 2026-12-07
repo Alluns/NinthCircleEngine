@@ -18,4 +18,10 @@ public:
     Mesh(const Transform& transform, StaticMesh* static_mesh, Shader* shader);
     
     void Draw() override;
+
+protected:
+    std::string GetSaveData() override;
+
+public:
+    void LoadData(std::stringstream& data_stream) override;
 };

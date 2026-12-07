@@ -1,5 +1,6 @@
 #include "Transform.h"
 
+#include <sstream>
 #include <glm/ext/matrix_transform.hpp>
 
 Transform::Transform()
@@ -23,6 +24,17 @@ Transform Transform::operator+(const Transform& other) const
         {this->m_rotation + other.m_rotation},
         {this->m_scale * other.m_scale}
     };
+}
+
+std::string Transform::str() const
+{
+    std::stringstream stream;
+    
+    stream << m_position.x << " " << m_position.y << " " << m_position.z << " "
+           << m_rotation.x << " " << m_rotation.y << " " << m_rotation.z << " "
+           << m_scale.x    << " " << m_scale.y    << " " << m_scale.z;
+    
+    return stream.str();
 }
 
 glm::mat4 Transform::Get4xMatrix()

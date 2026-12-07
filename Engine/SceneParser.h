@@ -9,15 +9,8 @@ class SceneParser
 {
     static inline SceneParser* m_singleton;
     
-    std::ofstream m_output;
-    std::ifstream m_input;
-    
 private:
     SceneParser() = default;
-
-    std::string GetTypeSpecificString(Object* const& object);
-    void SaveObjects(Object* object, std::string current_path = ".");
-    void LoadObject(std::map<std::string, Object*>& objects_list, std::stringstream& ss);
     
 public:
     ~SceneParser();

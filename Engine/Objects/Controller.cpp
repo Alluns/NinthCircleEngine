@@ -2,8 +2,10 @@
 
 #include <algorithm>
 #include <glm/trigonometric.hpp>
+#include <sstream>
 
 #include "../InputManager.h"
+#include "../NEngine.h"
 
 Controller::Controller(Object* parent)
 {
@@ -59,4 +61,26 @@ void Controller::Update(const float delta_time)
             m_target->SetPosition(m_target->GetPosition() + offset);
         }
     }
+}
+
+std::string Controller::GetSaveData()
+{
+    std::string data;
+    
+    data += " " + (GetTarget() ? GetTarget()->GetPath() : "NONE");
+    data += " " + std::to_string(m_pitch);
+    data += " " + std::to_string(m_yaw);
+    
+    return Object::GetSaveData() + " " + data;
+}
+
+void Controller::LoadData(std::stringstream& data_stream)
+{
+    std::string target_path;
+    data_stream >> target_path;
+
+    if (target_path != "NONE" && NEngine::GetWorld()->GetRoot())
+        m_target = NEngine::GetWorld()->GetRoot()->GetObjectFromPath(target_path);
+    
+    data_stream >> m_pitch >> m_yaw;
 }

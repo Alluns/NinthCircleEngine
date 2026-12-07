@@ -16,6 +16,11 @@ class Object
     Object* m_parent = nullptr;
     std::vector<Object*> m_children = {};
     
+    std::string GetObjectSaveData();
+    
+protected:
+    virtual std::string GetSaveData() { return GetObjectSaveData(); }
+    
 public:
     virtual ~Object();
     explicit Object() = default;
@@ -23,6 +28,14 @@ public:
     
     virtual void Update(float delta_time);
     virtual void Draw();
+    
+    std::string GetSaveDataRecursive();
+    
+    void LoadObjectData(std::stringstream& data_stream);
+    virtual void LoadData(std::stringstream& data_stream) {}
+    
+    std::string GetPath();
+    Object* GetObjectFromPath(const std::string& path);
     
     std::string GetName() { return m_name; }
     void SetName(const std::string& value) { m_name = value; }

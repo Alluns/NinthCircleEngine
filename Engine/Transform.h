@@ -1,15 +1,13 @@
 #pragma once
+#include <string>
 #include <glm/vec3.hpp>
 #include <glm/ext/matrix_float4x4.hpp>
 
-
 class Transform
 {
-private:
     glm::vec3 m_position;
     glm::vec3 m_rotation;
     glm::vec3 m_scale;
-
     
 public:
     Transform();
@@ -19,6 +17,7 @@ public:
 
     static Transform zero() { return {{0, 0, 0}, {0, 0, 0}, {1, 1, 1}}; }
     
+    std::string str() const;
     
     glm::vec3& GetPositionRef() { return m_position; }
     glm::vec3 GetPosition() const { return m_position; }

@@ -1,5 +1,41 @@
 #include "Object.h"
 
+#include <sstream>
+
+#include "../NEngine.h"
+
+
+std::string Object::GetObjectSaveData()
+{
+    std::string data;
+    
+    std::stringstream raw_type(typeid(*this).name());
+    std::string trash;
+    
+    raw_type >> trash >> data;
+    
+    data += " " + GetPath();
+    data += " " + GetName();
+    data += " " + GetTransform().str();
+    
+    return data;
+}
+
+void Object::LoadObjectData(std::stringstream& data_stream)
+{
+    data_stream >> m_name;
+    
+    glm::vec3 pos;
+    data_stream >> pos.x >> pos.y >> pos.z;
+    
+    glm::vec3 rot;
+    data_stream >> rot.x >> rot.y >> rot.z;
+    
+    glm::vec3 sca;
+    data_stream >> sca.x >> sca.y >> sca.z;
+    
+    SetTransform({pos, rot, sca});
+}
 
 Object::~Object()
 {
@@ -22,6 +58,34 @@ void Object::Draw()
 {
     for (Object*& child : m_children)
         child->Draw();
+}
+
+std::string Object::GetSaveDataRecursive()
+{
+    std::string data = GetSaveData() + "\n";
+    
+    for (Object*& child : m_children)
+        data += child->GetSaveDataRecursive();
+    
+    return data;
+}
+
+std::string Object::GetPath()
+{
+    return m_parent ? m_parent->GetPath() + "/" + m_name : m_name;
+}
+
+Object* Object::GetObjectFromPath(const std::string& path)
+{
+    std::string my_path = GetPath();
+    
+    if (my_path == path) { return this; }
+
+    for (Object* const& child : m_children)
+        if (Object* object = child->GetObjectFromPath(path))
+            return object;
+    
+    return nullptr;
 }
 
 Transform Object::GetTransform() const { return m_parent ? m_parent->GetTransform() + GetLocalTransform() : GetLocalTransform(); }

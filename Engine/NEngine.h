@@ -30,7 +30,7 @@ private:
     void Logic();
     void Render();
     
-    void SetRoot(Object* object) { m_root = object; }
+    
     void SetProjectPath(const std::string& path) { m_project_path = path; }
     
 public:
@@ -45,6 +45,7 @@ public:
      * @return The scene's root object, or 'nullptr' if the scene doesn't have any objects.
      */
     Object* GetRoot() const { return m_root; }
+    void SetRoot(Object* object) { m_root = object; }
     
     float DeltaTime() const { return m_delta_time; }
     double GetTime() const { return m_engine_time_milliseconds; }

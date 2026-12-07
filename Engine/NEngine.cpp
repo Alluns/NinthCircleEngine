@@ -151,6 +151,12 @@ void NEngine::Logic()
     if (InputManager::GetInstance()->IsKeyJustPressed(GLFW_KEY_F))
         InputManager::GetInstance()->IsFocused(!InputManager::GetInstance()->IsFocused());
     
+    if (InputManager::GetInstance()->IsKeyJustPressed(GLFW_KEY_1))
+        SceneParser::GetInstance()->SaveScene(GetProjectPath() + "/save");
+    
+    if (InputManager::GetInstance()->IsKeyJustPressed(GLFW_KEY_2))
+        SceneParser::GetInstance()->LoadScene(GetProjectPath() + "/save");
+    
     // Update objects
     if (GetRoot())
         GetRoot()->Update(DeltaTime());

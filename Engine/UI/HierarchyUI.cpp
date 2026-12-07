@@ -27,16 +27,11 @@ void HierarchyUI::Render()
         ImGui::TableSetupColumn("Name", ImGuiTableColumnFlags_NoHide);
         ImGui::TableSetupColumn("Type", ImGuiTableColumnFlags_WidthFixed, text_base_width * 12.0f);
         ImGui::TableHeadersRow();
-
-        if (!m_nodes.empty())
-        {
-            HierarchyNode::DisplayNode(m_nodes[0], m_nodes);
-        }
-        else
-        {
-            // TODO: This should only be run when the hierarchy changes in 'NEngine'
-            PopulateTree(NEngine::GetWorld()->GetRoot());
-        }
+        
+        // TODO: This should only be run when the hierarchy changes in 'NEngine'
+        PopulateTree(NEngine::GetWorld()->GetRoot());
+        
+        HierarchyNode::DisplayNode(m_nodes[0], m_nodes);
         
         ImGui::EndTable();
     }

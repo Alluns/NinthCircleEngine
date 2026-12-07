@@ -21,4 +21,10 @@ public:
 
     void SetTarget(Object* object) { m_target = object; }
     Object* GetTarget() const { return m_target; }
+
+protected:
+    std::string GetSaveData() override;
+
+public:
+    void LoadData(std::stringstream& data_stream) override;
 };
