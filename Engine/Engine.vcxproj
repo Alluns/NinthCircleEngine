@@ -693,7 +693,6 @@
   <ItemGroup>
     <Content Include="assets\shaders\simpleShader.frag.glsl" />
     <Content Include="assets\shaders\simpleShader.vert.glsl" />
-    <Content Include="assets\static_meshes\monkey.obj" />
     <Content Include="assets\static_meshes\soule.obj" />
     <Content Include="assets\textures\black.png" />
     <Content Include="assets\textures\missing_texture.png" />

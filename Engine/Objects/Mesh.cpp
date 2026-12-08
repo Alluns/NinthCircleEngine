@@ -23,9 +23,8 @@ void Mesh::Draw()
     m_transMat = GetTransform().Get4xMatrix();
     
     for (StaticMesh*& static_mesh : m_static_meshes)
-    {
-        static_mesh->Draw(m_transMat);
-    }
+        if (static_mesh)
+            static_mesh->Draw(m_transMat);
 }
 
 std::string Mesh::GetSaveData()

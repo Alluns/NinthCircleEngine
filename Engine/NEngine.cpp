@@ -36,7 +36,7 @@ bool NEngine::InitializeGLFW()
         return false;
     }
     
-    GLFWwindow* window = glfwCreateWindow(1920, 1080, "Ninth Circle Engine", nullptr, nullptr);
+    GLFWwindow* window = glfwCreateWindow(1600, 900, "Ninth Circle Engine", nullptr, nullptr);
     glfwMakeContextCurrent(window);
     
     return true;
