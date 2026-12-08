@@ -27,16 +27,16 @@ struct HierarchyNode
         {
             if (ImGui::TreeNodeEx(name.c_str(), node_flags))
             {
-                if (ImGui::BeginPopupContextItem())
-                {
-                    ImGui::Text(("Do you want to delete '" + name + "'?").c_str());
-                    if (ImGui::Button("DELETE."))
-                    {
-                        delete node.Object;
-                        ImGui::CloseCurrentPopup();
-                    }
-                    ImGui::EndPopup();
-                }
+                // if (ImGui::BeginPopupContextItem())
+                // {
+                //     ImGui::Text(("Do you want to delete '" + name + "'?").c_str());
+                //     if (ImGui::Button("DELETE."))
+                //     {
+                //         delete node.Object;
+                //         ImGui::CloseCurrentPopup();
+                //     }
+                //     ImGui::EndPopup();
+                // }
                 
                 if (ImGui::IsItemClicked()) { OnClick(node.Object); }
                 
@@ -53,7 +53,7 @@ struct HierarchyNode
         {
             if (ImGui::IsItemClicked()) { OnClick(node.Object); }
             
-            if (ImGui::BeginPopupContextItem())
+            if (node.Object->GetParent() && ImGui::BeginPopupContextItem())
             {
                 ImGui::Text(("Do you want to delete '" + name + "'?").c_str());
                 if (ImGui::Button("DELETE."))
