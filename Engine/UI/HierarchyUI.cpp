@@ -4,6 +4,11 @@
 #include "PropertiesUI.h"
 #include "../NEngine.h"
 
+#include "../Objects/Object.h"
+#include "../Objects/Camera.h"
+#include "../Objects/Controller.h"
+#include "../Objects/Mesh.h"
+
 void HierarchyNode::OnClick(::Object* object)
 {
     for (BaseUIElement* const& element : EngineUI::GetInstance()->GetUIElements())
@@ -18,6 +23,27 @@ void HierarchyUI::Render()
     BaseUIElement::Render();
     
     ImGui::Begin("Hierarchy");
+
+    // Add object
+    if (ImGui::Button("Add")) 
+        ImGui::OpenPopup("add_popup");
+    
+    if (ImGui::BeginPopup("add_popup"))
+    {
+        ImGui::SeparatorText("Objects");
+        
+        Object* object = nullptr;
+
+        if (ImGui::Selectable("Object"))        { object = new Object();     }
+        if (ImGui::Selectable("Camera"))        { object = new Camera();     }
+        if (ImGui::Selectable("Controller"))    { object = new Controller(); }
+        if (ImGui::Selectable("Mesh"))          { object = new Mesh();       }
+        
+        if (object) 
+            object->SetParent(NEngine::GetWorld()->GetRoot());
+        
+        ImGui::EndPopup();
+    }
     
     static ImGuiTableFlags table_flags = ImGuiTableFlags_BordersV | ImGuiTableFlags_BordersOuterH | ImGuiTableFlags_Resizable | ImGuiTableFlags_RowBg | ImGuiTableFlags_NoBordersInBody;
     const float text_base_width = ImGui::CalcTextSize("A").x;
