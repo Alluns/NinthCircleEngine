@@ -39,6 +39,9 @@ void Object::LoadObjectData(std::stringstream& data_stream)
 
 Object::~Object()
 {
+    if (m_parent)
+        m_parent->RemoveChild(this);
+    
     for (Object* const& child : m_children)
         delete child;
 }
@@ -116,7 +119,7 @@ void Object::RemoveChild(const Object* object)
     {
         if (m_children[i] == object)
         {
-            m_children[i]->SetParent(nullptr);
+            // m_children[i]->SetParent(nullptr);
             m_children.erase(m_children.begin() + i);
             return;
         }
