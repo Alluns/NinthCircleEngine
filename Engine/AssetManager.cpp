@@ -3,12 +3,32 @@
 #include <filesystem>
 #include <ranges>
 
-#include "StaticMeshLoader.h"
+#include "OBJ-Loader/OBJ_Loader.h"
 
 AssetManager::~AssetManager()
 {
-    for (const std::pair<const std::string, StaticMesh*>& static_mesh : m_static_meshes) { delete static_mesh.second; }
-    m_static_meshes.clear();
+    for (const auto& static_mesh : m_static_meshes | std::views::values) { delete static_mesh; }
+}
+
+std::vector<StaticMesh*> AssetManager::LoadOBJFile(const std::string& path)
+{
+    std::vector<StaticMesh*> static_meshes;
+        
+    objl::Loader loader;
+    
+    loader.LoadFile(path);
+
+    for (objl::Mesh loaded_mesh : loader.LoadedMeshes)
+    {
+        StaticMesh* static_mesh = new StaticMesh;
+            
+        static_mesh->SetName(loaded_mesh.MeshName);
+        static_mesh->InitializeMesh(reinterpret_cast<std::vector<Vertex>&>(loaded_mesh.Vertices), loaded_mesh.Indices);
+            
+        static_meshes.emplace_back(static_mesh);
+    }
+        
+    return static_meshes;
 }
 
 std::vector<StaticMesh*> AssetManager::LoadStaticMeshes(const std::string& path, Shader* shader)
@@ -36,7 +56,7 @@ std::vector<StaticMesh*> AssetManager::LoadStaticMeshes(const std::string& path,
     }
     
     // Otherwise load it from the path
-    std::vector<StaticMesh*> static_meshes = StaticMeshLoader::LoadMeshFile(path);
+    std::vector<StaticMesh*> static_meshes = LoadOBJFile(path);
 
     for (StaticMesh* static_mesh : static_meshes)
     {

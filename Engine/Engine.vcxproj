@@ -646,7 +646,6 @@
       <LinkCompiled>true</LinkCompiled>
     </ClCompile>
     <ClCompile Include="Shader.cpp" />
-    <ClCompile Include="StaticMeshLoader.cpp" />
     <ClCompile Include="stb_image\stb_images.cpp" />
     <ClCompile Include="Texture.cpp" />
     <ClCompile Include="Transform.cpp" />
@@ -680,7 +679,6 @@
     <ClInclude Include="SceneParser.h" />
     <ClInclude Include="StaticMesh.h" />
     <ClInclude Include="Shader.h" />
-    <ClInclude Include="StaticMeshLoader.h" />
     <ClInclude Include="stb_image\stb_image.h" />
     <ClInclude Include="Texture.h" />
     <ClInclude Include="Transform.h" />
@@ -704,7 +702,6 @@
     <Content Include="assets\textures\soule\Pumps.png" />
     <Content Include="assets\textures\soule\Tail.png" />
     <Content Include="assets\textures\white.png" />
-    <Content Include="config.txt" />
     <Content Include="imgui-docking\.editorconfig" />
     <Content Include="imgui-docking\.gitattributes" />
     <Content Include="imgui-docking\.gitignore" />

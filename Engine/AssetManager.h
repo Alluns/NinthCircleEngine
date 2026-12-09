@@ -17,6 +17,8 @@ class AssetManager
 private:
     AssetManager() = default;
     
+    static std::vector<StaticMesh*> LoadOBJFile(const std::string& path);
+    
 public:
     ~AssetManager();
     
